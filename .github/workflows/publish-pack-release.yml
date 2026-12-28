@@ -122,10 +122,9 @@ jobs:
           format_bounds="$(jq -er '
             def encode:
               if type == "number" and floor == . then . * 1000
-              elif type == "array" and length == 2
-                and (.[0] | type == "number" and floor == .)
-                and (.[1] | type == "number" and floor == .)
-              then .[0] * 1000 + .[1]
+              elif type == "array" and (length == 1 or length == 2)
+                and all(.[]; type == "number" and floor == .)
+              then .[0] * 1000 + (.[1] // 0)
               else error("unsupported pack format value")
               end;
             .pack as $pack
