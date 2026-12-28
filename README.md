@@ -1,4 +1,4 @@
-# Minecraft Pack Releases
+# Release Minecraft Pack
 
 This repository uses [`.github/workflows/publish-pack-release.yml`](.github/workflows/publish-pack-release.yml) to package a Minecraft resource pack or datapack, create a GitHub release with automatically generated release notes, and then publish the same ZIP to Modrinth.
 
