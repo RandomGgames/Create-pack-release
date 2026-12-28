@@ -25,12 +25,12 @@ pack.png       # optional
 ## Configure Modrinth
 
 1. Create the Modrinth project for this pack. Its project type must match the type selected when publishing: `resourcepack` or `datapack`.
-2. Create a Modrinth API token with permission to publish versions (`VERSION_WRITE`).
+2. Create a Modrinth API token with permission to publish versions (`VERSION_WRITE`). https://modrinth.com/settings/pats.
 3. In the GitHub repository, open **Settings > Secrets and variables > Actions**.
-4. Add the project identifier as a repository variable named `MODRINTH_PROJECT_ID`.
-5. Add the API token as a repository secret named `MODRINTH_TOKEN`.
+4. Under **Variables > Repository Variables** create a variable named `MODRINTH_PROJECT_ID`. Input the Modrinth project ID as the value.
+5. Under **Secrets > Repository secrets** create a new secrete named named `MODRINTH_TOKEN`. Input the Modrinth access token as the value.
 
-The workflow checks these values after the GitHub release is created. If they are missing or invalid, the GitHub release can still succeed, but the workflow will stop before publishing to Modrinth.
+The workflow checks these values after the GitHub release is created. If they are missing, the release workflow will stop. If invalid, a GitHub release will still be made but publishing to Modrinth will fail.
 
 ## GitHub permissions
 
