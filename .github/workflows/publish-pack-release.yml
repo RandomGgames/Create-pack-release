@@ -18,6 +18,11 @@ on:
         options:
           - resourcepack
           - datapack
+      publish_modrinth:
+        description: "Publish this pack to Modrinth"
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -99,6 +104,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Verify Modrinth configuration
+        if: ${{ inputs.publish_modrinth }}
         env:
           MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
@@ -107,6 +113,7 @@ jobs:
           test -n "$MODRINTH_TOKEN" || { echo "Set the repository secret MODRINTH_TOKEN."; exit 1; }
 
       - name: Publish to Modrinth
+        if: ${{ inputs.publish_modrinth }}
         uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
